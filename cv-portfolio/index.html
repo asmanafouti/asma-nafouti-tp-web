@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asma Nafouti | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <nav class="barre" aria-label="Navigation principale">
+        <a class="logo" href="#accueil">Asma Nafouti</a>
+        <button type="button" id="bouton-menu" aria-expanded="false" aria-controls="liens">☰ Menu</button>
+        <ul id="liens">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#formation">Formation</a></li>
+            <li><a href="#experiences">Expériences</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button type="button" id="bouton-theme">Mode sombre</button>
+    </nav>
+
+    <header id="accueil" class="presentation">
+        <div>
+            <h1>Asma Nafouti</h1>
+            <p class="filiere">Étudiante en 2ᵉ année à l’ESEN, Business Computing, filière E-business</p>
+            <p>Titulaire d’un baccalauréat Économie et Gestion, je m’intéresse à l’intelligence artificielle et à l’entrepreneuriat.</p>
+            <p>Langues : français, anglais et espagnol (débutante).</p>
+        </div>
+        <img src="images/photo.jpg" alt="Portrait d’Asma Nafouti">
+    </header>
+
+    <main>
+        <section id="formation">
+            <h2>Formation</h2>
+            <div class="grille">
+                <article>
+                    <h3>ESEN, La Manouba</h3>
+                    <p>2026-2027 : 2ᵉ année, Business Computing, E-business</p>
+                </article>
+                <article>
+                    <h3>Baccalauréat</h3>
+                    <p>Économie et Gestion</p>
+                </article>
+                <article>
+                    <h3>Certificat</h3>
+                    <p>IA et entrepreneuriat</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="experiences">
+            <h2>Expériences et stages</h2>
+            <p>Aucun stage à présenter pour le moment.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>E-mail : <a href="mailto:asma.nafouti@esen.tn">asma.nafouti@esen.tn</a></p>
+            <form id="formulaire" novalidate>
+                <label for="nom">Nom</label>
+                <input type="text" id="nom" name="nom" required aria-describedby="erreur-nom">
+                <p class="erreur" id="erreur-nom"></p>
+
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" required aria-describedby="erreur-email">
+                <p class="erreur" id="erreur-email"></p>
+
+                <label for="sujet">Sujet</label>
+                <input type="text" id="sujet" name="sujet" required aria-describedby="erreur-sujet">
+                <p class="erreur" id="erreur-sujet"></p>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" required aria-describedby="erreur-message"></textarea>
+                <p class="erreur" id="erreur-message"></p>
+
+                <button type="submit">Valider le formulaire</button>
+                <p id="confirmation" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Asma Nafouti</p>
+    </footer>
+
+    <button type="button" id="bouton-haut" hidden>↑ Haut</button>
+</body>
+</html>

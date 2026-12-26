@@ -1,0 +1,124 @@
+/* Couleurs du thème clair */
+:root {
+    --fond: #f7f9fc;
+    --carte: #ffffff;
+    --texte: #1f2a44;
+    --accent: #3d5a80;
+    --texte-bouton: #ffffff;
+    --bordure: #d5deea;
+    --erreur: #a61b1b;
+}
+
+/* Couleurs du thème sombre */
+body.sombre {
+    --fond: #121826;
+    --carte: #1b2437;
+    --texte: #eef2f8;
+    --accent: #9db9e0;
+    --texte-bouton: #121826;
+    --bordure: #33415c;
+    --erreur: #ffb4b4;
+}
+
+/* Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+}
+a { color: var(--accent); }
+
+/* Navigation */
+.barre {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem 5%;
+    background: var(--carte);
+    border-bottom: 1px solid var(--bordure);
+}
+.logo { margin-right: auto; font-weight: 700; text-decoration: none; }
+.barre ul { display: flex; gap: 1.5rem; list-style: none; }
+.barre ul a { color: var(--texte); text-decoration: none; }
+.barre ul a:hover { color: var(--accent); text-decoration: underline; }
+#bouton-menu { display: none; }
+
+/* Boutons */
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--texte-bouton);
+    font: inherit;
+    cursor: pointer;
+}
+button:hover { opacity: 0.9; }
+
+/* Présentation et sections */
+.presentation, main, footer { max-width: 62rem; margin: 0 auto; padding: 0 5%; }
+.presentation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+}
+h1 { font-size: 3rem; line-height: 1.2; }
+.filiere { margin: 0.5rem 0 1rem; color: var(--accent); font-size: 1.2rem; }
+.presentation img {
+    width: 17rem;
+    height: 21rem;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10rem 10rem 1rem 1rem;
+    border: 6px solid var(--carte);
+    box-shadow: 0 8px 24px rgba(31, 42, 68, 0.18);
+}
+section { padding: 3rem 0; border-top: 1px solid var(--bordure); }
+h2 { margin-bottom: 1.5rem; }
+
+/* Cartes de formation */
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+article {
+    padding: 1.2rem;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-top: 4px solid var(--accent);
+    border-radius: 8px;
+}
+
+/* Formulaire */
+form { display: flex; flex-direction: column; max-width: 34rem; margin-top: 1rem; }
+input, textarea {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--carte);
+    color: var(--texte);
+    font: inherit;
+}
+.erreur { min-height: 1.6rem; color: var(--erreur); font-size: 0.9rem; }
+#confirmation { margin-top: 1rem; font-weight: 600; }
+
+footer { padding-top: 1.5rem; padding-bottom: 1.5rem; text-align: center; }
+#bouton-haut { position: fixed; right: 1rem; bottom: 1rem; }
+
+/* Tablette et téléphone */
+@media (max-width: 768px) {
+    #bouton-menu { display: block; }
+    .barre ul { display: none; order: 1; width: 100%; flex-direction: column; }
+    .barre ul.ouvert { display: flex; }
+    .barre { gap: 0.6rem; }
+    .presentation { flex-direction: column-reverse; text-align: center; padding-top: 2rem; }
+    h1 { font-size: 2.2rem; }
+    .grille { grid-template-columns: 1fr; }
+}
