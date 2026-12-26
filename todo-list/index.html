@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes tâches - To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="feuille">
+    <header>
+      <h1>Mes tâches</h1>
+    </header>
+
+    <!-- Formulaire d'ajout : le bouton et la touche Entrée l'envoient -->
+    <form id="formulaire" novalidate>
+      <label for="champ" class="cache">Nouvelle tâche</label>
+      <input type="text" id="champ" placeholder="Nouvelle tâche" maxlength="100" autocomplete="off">
+      <button type="submit" class="principal">Ajouter</button>
+    </form>
+    <p id="erreur" class="erreur" aria-live="polite"></p>
+
+    <nav class="filtres" aria-label="Filtrer les tâches">
+      <button type="button" class="filtre actif" data-filtre="toutes">Toutes</button>
+      <button type="button" class="filtre" data-filtre="actives">Actives</button>
+      <button type="button" class="filtre" data-filtre="terminees">Terminées</button>
+    </nav>
+
+    <section>
+      <h2 class="cache">Liste des tâches</h2>
+      <ul id="liste"></ul>
+    </section>
+
+    <footer>
+      <p id="compteur" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
