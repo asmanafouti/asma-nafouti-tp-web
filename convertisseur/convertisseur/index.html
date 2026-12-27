@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="UniConvert : convertisseur de longueurs, de masses et de températures.">
+    <title>UniConvert – Convertisseur d’unités</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>UniConvert</h1>
+        <p>Convertissez longueurs, masses et températures en un instant.</p>
+    </header>
+
+    <main>
+        <section class="carte" aria-labelledby="titre-conversion">
+            <h2 id="titre-conversion">Votre conversion</h2>
+
+            <div class="champ">
+                <label for="categorie">Catégorie</label>
+                <select id="categorie">
+                    <option value="longueur">Longueur</option>
+                    <option value="masse">Masse</option>
+                    <option value="temperature">Température</option>
+                </select>
+            </div>
+
+            <div class="champ">
+                <label for="valeur">Valeur à convertir</label>
+                <input type="text" id="valeur" value="1" inputmode="decimal" autocomplete="off" aria-describedby="erreur">
+            </div>
+
+            <div class="unites">
+                <div class="champ">
+                    <label for="unite-depart">De</label>
+                    <select id="unite-depart"></select>
+                </div>
+                <button type="button" id="inverser" aria-label="Inverser les deux unités">⇄</button>
+                <div class="champ">
+                    <label for="unite-arrivee">Vers</label>
+                    <select id="unite-arrivee"></select>
+                </div>
+            </div>
+
+            <p id="erreur" class="erreur" role="alert"></p>
+
+            <div class="zone-resultat">
+                <p>Résultat</p>
+                <output id="resultat" for="valeur unite-depart unite-arrivee"></output>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Asma Nafouti, E-business, ESEN – La Manouba</p>
+    </footer>
+</body>
+</html>
