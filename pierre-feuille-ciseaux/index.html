@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pierre – Feuille – Ciseaux</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Pierre – Feuille – Ciseaux</h1>
+        <p>Le premier à 5 points remporte la partie.</p>
+    </header>
+
+    <main>
+        <section class="carte" aria-labelledby="titre-scores">
+            <h2 id="titre-scores">Scores</h2>
+            <dl class="scores">
+                <div>
+                    <dt>Vous</dt>
+                    <dd id="score-joueur">0</dd>
+                </div>
+                <div>
+                    <dt>Ordinateur</dt>
+                    <dd id="score-ordinateur">0</dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="carte" aria-labelledby="titre-jeu">
+            <h2 id="titre-jeu">Faites votre choix</h2>
+            <div class="choix">
+                <button type="button" class="bouton-choix" data-choix="pierre"><span aria-hidden="true">✊</span> Pierre</button>
+                <button type="button" class="bouton-choix" data-choix="feuille"><span aria-hidden="true">✋</span> Feuille</button>
+                <button type="button" class="bouton-choix" data-choix="ciseaux"><span aria-hidden="true">✌️</span> Ciseaux</button>
+            </div>
+
+            <div aria-live="polite">
+                <div class="duel">
+                    <p>Vous : <strong id="choix-joueur">—</strong></p>
+                    <p>Ordinateur : <strong id="choix-ordinateur">—</strong></p>
+                </div>
+                <p id="resultat" class="resultat">À vous de jouer !</p>
+            </div>
+
+            <button type="button" id="rejouer">Rejouer / Réinitialiser</button>
+        </section>
+
+        <section class="carte" aria-labelledby="titre-historique">
+            <h2 id="titre-historique">Historique des manches</h2>
+            <ul id="historique"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Asma Nafouti, E-business, ESEN – La Manouba</p>
+    </footer>
+</body>
+</html>

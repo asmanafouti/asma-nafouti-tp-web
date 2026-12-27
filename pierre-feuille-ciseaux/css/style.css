@@ -1,0 +1,183 @@
+/* Couleurs de la page */
+:root {
+    --fond: #f2f0fc;
+    --blanc: #ffffff;
+    --titre: #241b4b;
+    --texte: #494563;
+    --violet: #4c35b5;
+    --vert: #11663a;
+    --rouge: #a3162a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    padding: 2rem 1rem;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    line-height: 1.5;
+    text-align: center;
+}
+
+h1,
+h2,
+strong {
+    color: var(--titre);
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.15rem;
+}
+
+/* Grid : les trois cartes les unes sous les autres */
+main {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin: 1.5rem auto;
+}
+
+.carte {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--blanc);
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 24px rgba(36, 27, 75, 0.1);
+}
+
+/* Flexbox : les deux scores côte à côte */
+.scores {
+    display: flex;
+    justify-content: space-around;
+}
+
+dd {
+    color: var(--violet);
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.choix {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+button {
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--violet);
+    border-radius: 1rem;
+    background: var(--blanc);
+    color: var(--titre);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover:enabled {
+    background: var(--fond);
+    transform: translateY(-4px);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--titre);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.bouton-choix span {
+    display: block;
+    font-size: 3rem;
+}
+
+#rejouer {
+    background: var(--violet);
+    color: var(--blanc);
+}
+
+#rejouer:hover {
+    background: var(--titre);
+}
+
+.duel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 0.5rem;
+}
+
+.resultat {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.gagne {
+    color: var(--vert);
+}
+
+.perdu {
+    color: var(--rouge);
+}
+
+.egalite {
+    color: var(--violet);
+}
+
+/* Le résultat apparaît en grandissant */
+.anime {
+    animation: apparition 0.35s ease-out;
+}
+
+@keyframes apparition {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--fond);
+}
+
+/* Tablette et ordinateur : les trois choix sur une ligne */
+@media (min-width: 34rem) {
+    .choix {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    h1 {
+        font-size: 2.25rem;
+    }
+}
+
+/* Respecte le réglage "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+    .anime {
+        animation: none;
+    }
+
+    button {
+        transition: none;
+    }
+}
